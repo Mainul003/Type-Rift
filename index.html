@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TypeRift</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Stars background canvas -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- Screen flash effect -->
+  <div id="flash"></div>
+
+  <!-- ══════════════════════════════════════
+       MENU SCREEN
+  ══════════════════════════════════════ -->
+  <div class="screen" id="menu-screen">
+    <h1>TYPE<span class="rift">RIFT</span></h1>
+    <p class="subtitle">Arcade Typing Game</p>
+
+    <div class="setting-row">
+      <span class="setting-label">Duration</span>
+      <select class="setting-select" id="duration-select">
+        <option value="30">30 seconds</option>
+        <option value="60" selected>60 seconds</option>
+        <option value="90">90 seconds</option>
+        <option value="120">120 seconds</option>
+      </select>
+    </div>
+
+    <div class="setting-row">
+      <span class="setting-label">Difficulty</span>
+      <select class="setting-select" id="difficulty-select">
+        <option value="easy">Easy</option>
+        <option value="normal" selected>Normal</option>
+        <option value="hard">Hard</option>
+        <option value="insane">Insane</option>
+      </select>
+    </div>
+
+    <button id="start-btn">Start Game</button>
+    <p class="hint-line">Type the falling words &middot; Enter to blast &middot; Build combos</p>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       GAME OVER SCREEN
+  ══════════════════════════════════════ -->
+  <div class="screen hidden" id="gameover-screen">
+    <h2>GAME OVER</h2>
+    <div class="go-stats">
+
+      <div class="go-stat">
+        <div class="go-stat-label">Score</div>
+        <div class="go-stat-val" id="go-score" style="color:var(--cyan)">0</div>
+      </div>
+
+      <div class="go-stat">
+        <div class="go-stat-label">Words Blasted</div>
+        <div class="go-stat-val" id="go-words" style="color:var(--green)">0</div>
+      </div>
+
+      <div class="go-stat">
+        <div class="go-stat-label">Best Combo</div>
+        <div class="go-stat-val" id="go-combo" style="color:var(--magenta)">x0</div>
+      </div>
+
+      <div class="go-stat">
+        <div class="go-stat-label">WPM</div>
+        <div class="go-stat-val" id="go-wpm" style="color:var(--yellow)">0</div>
+      </div>
+
+      <div class="go-stat" style="grid-column: 1 / -1;">
+        <div class="go-stat-label">Wrong Submissions</div>
+        <div class="go-stat-val" id="go-wrong" style="color:var(--red)">0</div>
+      </div>
+
+    </div>
+    <button id="go-play-again">&#9658;&nbsp;&nbsp;Play Again</button>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       HUD  (hidden until game starts)
+  ══════════════════════════════════════ -->
+  <div id="hud">
+    <div class="hud-item">
+      <span class="hud-label">Score</span>
+      <span class="hud-value" id="score-val">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Combo</span>
+      <span class="hud-value" id="combo-val">x1</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Level</span>
+      <span class="hud-value" id="level-val">1</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">WPM</span>
+      <span class="hud-value" id="wpm-val">0</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Lives</span>
+      <span class="hud-value" id="lives-val">♥♥♥♥♥</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">&nbsp;</span>
+      <span class="hud-value" id="mode-val">base</span>
+    </div>
+    <div class="hud-item">
+      <span class="hud-label">Time</span>
+      <span class="hud-value" id="time-val">60</span>
+    </div>
+  </div>
+
+  <!-- Time progress bar -->
+  <div id="progress-bar-wrap">
+    <div id="progress-bar" style="width:100%"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       GAME AREA  — words fall here
+  ══════════════════════════════════════ -->
+  <div id="game-area"></div>
+
+  <!-- ══════════════════════════════════════
+       INPUT AREA
+  ══════════════════════════════════════ -->
+  <div id="input-area">
+    <input
+      type="text"
+      id="type-input"
+      placeholder="TYPE TO BLAST..."
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+      spellcheck="false"
+    >
+  </div>
+
+  <!-- Game logic -->
+  <script src="game.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,357 @@
+/* ════════════════════════════════════════════════════════
+   TYPERIFT  —  style.css
+   ════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@700;900&display=swap');
+
+/* ── CSS Variables ──────────────────────────────────────── */
+:root {
+  --bg:      #060d14;
+  --cyan:    #00e5ff;
+  --magenta: #ff00aa;
+  --yellow:  #ffd600;
+  --green:   #00ff88;
+  --orange:  #ff6d00;
+  --purple:  #b400ff;
+  --red:     #ff1744;
+}
+
+/* ── Reset ──────────────────────────────────────────────── */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  font-family: 'Share Tech Mono', monospace;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  user-select: none;
+}
+
+/* ── Stars Canvas ───────────────────────────────────────── */
+#stars-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ── HUD ────────────────────────────────────────────────── */
+#hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  align-items: flex-start;
+  padding: 10px 20px 6px;
+  z-index: 10;
+  background: rgba(6,13,20,0.75);
+  border-bottom: 1px solid rgba(0,229,255,0.12);
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.hud-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #607d8b;
+  text-transform: uppercase;
+}
+
+.hud-value {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+#score-val { color: var(--cyan); }
+#combo-val { color: var(--magenta); }
+#level-val { color: var(--orange); }
+#wpm-val   { color: var(--orange); }
+#lives-val { color: var(--red);  font-size: 16px; letter-spacing: 3px; }
+#mode-val  { color: var(--cyan); font-size: 14px; }
+#time-val  { color: var(--yellow); }
+
+/* ── Progress Bar ───────────────────────────────────────── */
+#progress-bar-wrap {
+  position: absolute;
+  top: 68px; left: 0; right: 0;
+  height: 4px;
+  background: rgba(255,255,255,0.05);
+  z-index: 10;
+}
+#progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--magenta), var(--cyan));
+  transition: width 1s linear;
+}
+
+/* ── Game Area ──────────────────────────────────────────── */
+#game-area {
+  position: absolute;
+  top: 72px; left: 0; right: 0;
+  bottom: 90px;
+  overflow: hidden;
+  z-index: 5;
+}
+
+/* ── Falling Words ──────────────────────────────────────── */
+.word {
+  position: absolute;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 20px;
+  letter-spacing: 2px;
+  text-transform: lowercase;
+  cursor: default;
+  white-space: nowrap;
+  animation: fallDown linear forwards;
+}
+
+@keyframes fallDown {
+  from { transform: translateY(0); }
+  to   { transform: translateY(var(--fall-dist)); }
+}
+
+.word.matched {
+  animation: blastWord 0.35s ease-out forwards;
+}
+
+@keyframes blastWord {
+  0%   { transform: scale(1)   translateY(0);     opacity: 1; }
+  40%  { transform: scale(1.6) translateY(-10px); opacity: 1; }
+  100% { transform: scale(0)   translateY(-30px); opacity: 0; }
+}
+
+/* ── Blast Particles ────────────────────────────────────── */
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: particleFly 0.6s ease-out forwards;
+}
+
+@keyframes particleFly {
+  0%   { opacity: 1; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); }
+}
+
+/* ── Input Area ─────────────────────────────────────────── */
+#input-area {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+#type-input {
+  width: 300px;
+  background: rgba(0,229,255,0.04);
+  border: 1.5px solid rgba(0,229,255,0.5);
+  border-radius: 6px;
+  color: var(--cyan);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 18px;
+  letter-spacing: 2px;
+  padding: 14px 20px;
+  outline: none;
+  caret-color: var(--cyan);
+  text-align: center;
+  box-shadow: 0 0 18px rgba(0,229,255,0.08);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+#type-input::placeholder {
+  color: rgba(0,229,255,0.3);
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+#type-input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 30px rgba(0,229,255,0.18);
+}
+#type-input.error {
+  border-color: var(--red);
+  box-shadow: 0 0 20px rgba(255,23,68,0.3);
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-8px); }
+  40%     { transform: translateX(8px); }
+  60%     { transform: translateX(-5px); }
+  80%     { transform: translateX(5px); }
+}
+
+/* ── Screens (Menu / Game Over) ─────────────────────────── */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  background: rgba(6,13,20,0.97);
+}
+.screen.hidden { display: none; }
+
+/* ── Menu Title  "TYPE" white + "RIFT" gradient ─────────── */
+#menu-screen h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(42px, 9vw, 96px);
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #ffffff;
+  margin-bottom: 8px;
+  text-shadow: 0 0 40px rgba(0,229,255,0.25);
+}
+
+#menu-screen h1 .rift {
+  background: linear-gradient(90deg, #00e5ff, #b400ff, #ff00aa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  font-size: 11px;
+  letter-spacing: 8px;
+  color: #607d8b;
+  text-transform: uppercase;
+  margin-bottom: 48px;
+}
+
+/* ── Settings ───────────────────────────────────────────── */
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  width: 300px;
+}
+.setting-label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #607d8b;
+  text-transform: uppercase;
+  width: 100px;
+  text-align: right;
+}
+.setting-select {
+  flex: 1;
+  background: rgba(0,229,255,0.06);
+  border: 1.5px solid rgba(0,229,255,0.4);
+  color: var(--cyan);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  outline: none;
+  letter-spacing: 1px;
+}
+.setting-select option { background: #0a1520; }
+
+/* ── Start Button ───────────────────────────────────────── */
+#start-btn {
+  margin-top: 28px;
+  padding: 16px 48px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: var(--cyan);
+  background: transparent;
+  border: 2px solid var(--cyan);
+  border-radius: 5px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 16px rgba(0,229,255,0.15);
+}
+#start-btn::before { content: '▶  '; }
+#start-btn:hover {
+  background: rgba(0,229,255,0.12);
+  box-shadow: 0 0 32px rgba(0,229,255,0.4);
+}
+
+/* ── Hint Line ──────────────────────────────────────────── */
+.hint-line {
+  position: absolute;
+  bottom: 30px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #37474f;
+  text-transform: uppercase;
+}
+
+/* ── Game Over ──────────────────────────────────────────── */
+#gameover-screen h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 40px;
+  color: var(--cyan);
+  letter-spacing: 4px;
+  margin-bottom: 32px;
+  text-shadow: 0 0 24px rgba(0,229,255,0.4);
+}
+
+.go-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 40px;
+  margin-bottom: 36px;
+}
+.go-stat { text-align: center; }
+.go-stat-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: #607d8b;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.go-stat-val {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+#go-play-again {
+  padding: 14px 40px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  background: transparent;
+  border: 2px solid var(--cyan);
+  border-radius: 5px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+#go-play-again:hover {
+  background: rgba(0,229,255,0.1);
+  box-shadow: 0 0 24px rgba(0,229,255,0.3);
+}
+
+/* ── Flash Overlay ──────────────────────────────────────── */
+#flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0;
+  background: rgba(0,229,255,0.12);
+  transition: opacity 0.15s;
+}
+#flash.active { opacity: 1; }
